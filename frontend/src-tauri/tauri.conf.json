@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Semantic 3D Studio",
+  "version": "0.2.0",
+  "identifier": "ai.semantic3d.studio",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Semantic 3D Studio",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 720,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPDATA/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../engine/s3d/*.py": "engine/s3d/",
+      "../../engine/requirements.txt": "engine/requirements.txt",
+      "../../engine/requirements-splat.txt": "engine/requirements-splat.txt",
+      "../../engine/requirements-da3.txt": "engine/requirements-da3.txt",
+      "bin/uv.exe": "bin/uv.exe"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "publisher": "Semantic 3D Studio",
+    "shortDescription": "Video to semantic 3D maps"
+  }
+}

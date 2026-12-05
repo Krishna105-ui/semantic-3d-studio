@@ -1,0 +1,12 @@
+# Photoreal add-on runtime: Python 3.10 + torch 2.4.1+cu124 (installed first from the PyTorch cu124 index).
+# gsplat ships prebuilt Windows CUDA kernels only for this combination, so no CUDA toolkit / compiler is needed.
+gsplat @ https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/gsplat-1.5.3%2Bpt24cu124-cp310-cp310-win_amd64.whl
+numpy
+scipy
+opencv-python-headless
+pillow
+lpips
+# imported by gsplat's loader but not declared by the wheel
+packaging
+setuptools
+rich

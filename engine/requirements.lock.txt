@@ -1,0 +1,11 @@
+# Exact versions this project was validated with (Windows 11, Python 3.11, RTX 3050 4 GB, CUDA 12.8).
+laspy==2.7.0
+numpy==2.4.6
+open3d==0.20.0
+opencv-python==5.1.0.95
+pillow==12.3.0
+pycolmap==4.2.1
+scipy==1.17.1
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+transformers==5.24.1

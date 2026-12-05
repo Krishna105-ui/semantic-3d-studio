@@ -1,0 +1,13 @@
+# torch/torchvision are installed separately (CUDA build), see README.
+numpy>=1.26
+opencv-python>=4.10
+Pillow>=10.4
+scipy>=1.11
+transformers>=4.45
+open3d>=0.19
+pycolmap>=4.0
+laspy>=2.5
+addict>=2.4
+omegaconf>=2.3
+einops>=0.8
+imageio>=2.30

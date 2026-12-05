@@ -1,0 +1,4 @@
+# Depth Anything 3 (Apache-2.0 code and weights): pose + depth fallback for walk-and-turn videos.
+# Official repo pinned to a commit. Install with --no-deps: its pyproject pins numpy<2 and xformers (no Windows wheels),
+# and the model needs neither (SDPA attention); its light runtime deps are in requirements.txt.
+depth-anything-3 @ https://github.com/ByteDance-Seed/Depth-Anything-3/archive/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4.zip

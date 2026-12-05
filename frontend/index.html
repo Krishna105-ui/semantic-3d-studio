@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic 3D Studio</title>
+</head>
+<body>
+  <aside class="nav">
+    <div class="brand"><span class="logo"></span><div><b>Semantic 3D</b><small>Studio</small></div></div>
+    <button data-view="library" class="active"><i>▤</i>Library</button>
+    <button data-view="jobs"><i>◷</i>Jobs <em id="runningBadge" hidden></em></button>
+    <button data-view="viewer"><i>◈</i>3D Viewer</button>
+    <button data-view="engine"><i>⚙</i>Engine</button>
+    <div class="sys" id="sys" role="button" tabindex="0"><span class="dot"></span><div><b>Engine</b><small>checking…</small></div></div>
+  </aside>
+
+  <main>
+    <!-- LIBRARY -->
+    <section id="view-library" class="view active">
+      <header class="top">
+        <div><h1>Video library</h1><p>Import indoor or outdoor footage. Select several videos of the same scene to build one multi-camera map.</p></div>
+        <button class="primary" id="importBtn">＋ Import videos</button>
+      </header>
+      <div class="split">
+        <div>
+          <div class="drop" id="drop"><b>Drop video files here</b><span>MP4 · MOV · MKV · AVI · WEBM. Move slowly, overlap views and keep the scene lit.</span></div>
+          <div class="grid" id="videos"></div>
+        </div>
+        <form class="panel" id="newJob">
+          <h2>New reconstruction</h2>
+          <p class="muted" id="selInfo">Select one or more videos.</p>
+          <label>Name<input id="jobName" placeholder="e.g. Ground floor corridor" /></label>
+          <label>Quality preset</label>
+          <div class="seg" id="preset">
+            <button type="button" data-v="fast">Fast<small>30–90 frames · 640px</small></button>
+            <button type="button" data-v="balanced" class="on">Balanced<small>60–180 frames · 800px</small></button>
+            <button type="button" data-v="high">High<small>120–300 frames · 960px</small></button>
+          </div>
+          <label class="check"><input type="checkbox" id="rmVeh" /> Treat vehicles as moving (traffic scenes)</label>
+          <label class="check" id="splatOpt"><input type="checkbox" id="splat" /> Photoreal Gaussian splats <small>(+2–8 min, NVIDIA GPU)</small></label>
+          <label>Camera height above ground, m <small>(optional → metric scale)</small><input id="camH" type="number" step="0.05" min="0" placeholder="e.g. 1.5" /></label>
+          <details><summary>Advanced</summary>
+            <label class="check"><input type="checkbox" id="permissive" /> Commercial-friendly models only <small>(COCO-panoptic semantics; see licences)</small></label>
+            <label>Segmentation model <small>(HF id or fine-tuned folder)</small><input id="segModel" placeholder="default: Mask2Former for preset + profile" /></label>
+          </details>
+          <button class="primary wide" id="startBtn" disabled>Start processing</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- JOBS -->
+    <section id="view-jobs" class="view">
+      <header class="top"><div><h1>Processing jobs</h1><p>One job runs on the GPU at a time; the rest wait in the queue. Jobs and results are kept between sessions.</p></div></header>
+      <div class="kpis" id="kpis"></div>
+      <div class="split jobs">
+        <div class="list" id="jobs"></div>
+        <div class="panel" id="jobDetail"><p class="muted">Select a job to see stages, metrics and logs.</p></div>
+      </div>
+    </section>
+
+    <!-- ENGINE -->
+    <section id="view-engine" class="view">
+      <header class="top"><div><h1>AI engine</h1><p>The models run in local Python runtimes that live in your user profile. Install them once; the app finds them automatically. No system Python is needed.</p></div>
+        <button id="recheck">Re-check</button></header>
+      <div class="rtgrid">
+        <div class="panel rt" id="rt-engine"></div>
+        <div class="panel rt" id="rt-splat"></div>
+      </div>
+      <h3 style="margin-top:18px">Installer output</h3>
+      <pre class="log" id="rtlog">Nothing installed in this session.</pre>
+    </section>
+
+    <!-- VIEWER -->
+    <section id="view-viewer" class="view viewer">
+      <div class="stage">
+        <div id="canvasHost"></div>
+        <img id="overlay" alt="" />
+        <div class="hud" id="hud">Open a completed job</div>
+        <div class="camBar" id="camBar" hidden>
+          <span id="camLabel"></span>
+          <label>Source frame <input type="range" id="overlayOp" min="0" max="1" step="0.01" value="0.5" /></label>
+          <button id="exitCam">Exit camera view</button>
+        </div>
+        <div class="strip" id="strip"></div>
+      </div>
+      <aside class="side" id="side">
+        <select id="jobPick"></select>
+        <div class="box">
+          <h3>Layers</h3>
+          <div class="toggles" id="layers">
+            <label title="Photorealistic 3D Gaussian splats (if the job trained them)"><input type="checkbox" data-l="splats" />Splats</label>
+            <label><input type="checkbox" data-l="mesh" checked />Mesh</label>
+            <label><input type="checkbox" data-l="points" />Point cloud</label>
+            <label><input type="checkbox" data-l="cameras" checked />Trajectory</label>
+            <label><input type="checkbox" data-l="boxes" />Objects</label>
+            <label><input type="checkbox" data-l="grid" checked />Grid</label>
+            <label><input type="checkbox" data-l="shaded" />Shaded</label>
+            <label title="Click two points on the surface to measure the distance between them"><input type="checkbox" id="measure" />Measure</label>
+          </div>
+          <h3>Colour</h3>
+          <div class="seg small" id="colorMode">
+            <button data-v="rgb" class="on">Photo</button><button data-v="semantic">Semantic</button>
+            <button data-v="blend">Blend</button><button data-v="confidence">Confidence</button>
+          </div>
+          <label class="row">Min confidence <span id="confVal">0%</span><input type="range" id="minConf" min="0" max="0.95" step="0.05" value="0" /></label>
+          <label class="row">Point size<input type="range" id="ptSize" min="0.5" max="4" step="0.1" value="1.5" /></label>
+        </div>
+        <div class="box"><h3>Classes <button class="link" id="allCls">all</button></h3><div id="classes"></div></div>
+        <div class="box"><h3>Objects</h3><div id="objects" class="objs"></div></div>
+        <div class="box"><h3>Quality</h3><div id="quality" class="metrics"></div></div>
+        <div class="box"><h3>Models &amp; licences</h3><div id="models" class="models"></div></div>
+        <div class="box"><h3>Export</h3><div id="exports" class="exports"></div></div>
+        <p class="muted tiny">Drag to orbit · right-drag to pan · scroll to zoom · W A S D Q E to fly · click a camera to view through it · Measure: click two surface points</p>
+      </aside>
+    </section>
+  </main>
+  <div id="toast"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

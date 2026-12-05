@@ -1,0 +1,57 @@
+W1201 00:05:13.366000 31812 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/554 [00:00<?, ?it/s]Loading weights: 100%|##########| 554/554 [00:00<00:00, 15949.68it/s]
+[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-tiny-ade-semantic
+Key                                                                                                                                | Status     | 
+-----------------------------------------------------------------------------------------------------------------------------------+------------+-
+model.pixel_level_module.encoder.swin.encoder.layers.{0, 1, 2, 3}.blocks.{0, 1, 2, 3, 4, 5}.attention.self.relative_position_index | UNEXPECTED | 
+model.pixel_level_module.encoder.swin.layernorm.bias                                                                               | MISSING    | 
+model.pixel_level_module.encoder.swin.layernorm.weight                                                                             | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+W1201 00:05:28.226000 5836 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1201 00:05:40.498000 13296 torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\krish\Downloads\PROJECTS (Deep Learning)\semantic-3d-tauri-redesign-batch-FIXED\semantic-3d-tauri-redesign\engine\.venv\Lib\site-packages\transformers\image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  image = torch.from_numpy(image)
+C:\Users\krish\Downloads\PROJECTS (Deep Learning)\semantic-3d-tauri-redesign-batch-FIXED\semantic-3d-tauri-redesign\engine\.venv\Lib\site-packages\transformers\image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  image = torch.from_numpy(image)
+C:\Users\krish\Downloads\PROJECTS (Deep Learning)\semantic-3d-tauri-redesign-batch-FIXED\semantic-3d-tauri-redesign\training\finetune_segmentation.py:164: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True); sched.step()
+epoch 0 step 20/600 loss 23.3093
+epoch 0 step 40/600 loss 22.5802
+epoch 0 step 60/600 loss 22.0475
+epoch 0 step 80/600 loss 21.2123
+epoch 0 step 100/600 loss 21.9853
+epoch 0 step 120/600 loss 24.1810
+epoch 0 step 140/600 loss 22.8121
+epoch 0 step 160/600 loss 22.5088
+epoch 0 step 180/600 loss 21.4140
+epoch 0 step 200/600 loss 22.2176
+epoch 0 step 220/600 loss 21.2295
+epoch 0 step 240/600 loss 23.9295
+epoch 0 step 260/600 loss 22.1373
+epoch 0 step 280/600 loss 22.8765
+epoch 0 step 300/600 loss 22.1482
+epoch 0 step 320/600 loss 23.4146
+epoch 0 step 340/600 loss 22.7924
+epoch 0 step 360/600 loss 23.3119
+epoch 0 step 380/600 loss 21.8296
+epoch 0 step 400/600 loss 23.3892
+epoch 0 step 420/600 loss 21.6910
+epoch 0 step 440/600 loss 22.1982
+epoch 0 step 460/600 loss 21.5337
+epoch 0 step 480/600 loss 21.2868
+epoch 0 step 500/600 loss 22.3574
+epoch 0 step 520/600 loss 23.5038
+epoch 0 step 540/600 loss 22.1995
+epoch 0 step 560/600 loss 22.7044
+epoch 0 step 580/600 loss 21.9589
+epoch 0 step 600/600 loss 22.3983
+C:\Users\krish\Downloads\PROJECTS (Deep Learning)\semantic-3d-tauri-redesign-batch-FIXED\semantic-3d-tauri-redesign\engine\.venv\Lib\site-packages\transformers\image_processing_backends.py:135: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  image = torch.from_numpy(image)
+{"epoch": 0, "loss": 22.438629819353423, "mIoU": 0.4670901826601716, "pixel_acc": 0.8231477043276948, "map_mIoU": 0.7389732089984893, "map_pixel_acc": 0.8781681609070459, "map_class_IoU": {"wall": 0.7766, "floor": 0.8558, "ceiling": 0.8447, "road": 0.8312, "sidewalk": 0.6011, "building": 0.8516, "sky": 0.9457, "vegetation": 0.7629, "terrain": 0.6078, "water": 0.8598, "vehicle": 0.8208, "person": 0.8166, "animal": 0.5939, "furniture": 0.8023, "door/window": 0.6857, "appliance": 0.7652, "fixture": 0.5597, "street furniture": 0.4861, "object": 0.5728}, "seconds": 1805}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  1.71it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00,  1.71it/s]
+best val mIoU 0.4671 -> models\seg-ade-ft512
+exit=0

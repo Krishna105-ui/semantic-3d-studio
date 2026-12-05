@@ -1,0 +1,18 @@
+engine/.venv/
+__pycache__/
+frontend/node_modules/
+frontend/dist/
+frontend/src-tauri/target/
+frontend/src-tauri/gen/
+models/
+*.pyc
+
+# bundled uv binary (copied at build time)
+frontend/src-tauri/bin/
+engine/.splat-venv/
+datasets/
+
+# portable model folder built by tools/make_bundle.py
+Semantic3D-Model/
+
+.pytest_cache/

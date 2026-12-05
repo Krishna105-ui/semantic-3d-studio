@@ -16,7 +16,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       # Only what the geometry core imports; the models (torch, transformers) are not needed for these tests.
-      - run: pip install numpy opencv-python-headless open3d pycolmap pytest
+      - run: pip install numpy opencv-python-headless open3d pycolmap laspy pytest
       - run: python -m pytest engine/tests -q
 
   frontend:
